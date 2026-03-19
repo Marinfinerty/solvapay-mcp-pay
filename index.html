@@ -1,0 +1,1894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MCP Pay — Monetize Your MCP Server | SolvaPay</title>
+<meta name="description" content="Add billing to your MCP tools in minutes. Charge per call, per outcome, or recurring subscription. Works with Claude, GPT, Gemini and every AI model. Free to start.">
+<meta name="keywords" content="MCP monetization, MCP server billing, charge for MCP tools, agentic payments, MCP Pay, AI agent billing">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --orange: #ff4d00;
+  --black: #080808;
+  --white: #ffffff;
+  --off-white: #f7f7f8;
+  --grey: #f5f7f1;
+  --muted: #5c5c5c;
+  --border: #e8e8e8;
+  --warm: #ffd4b8;
+  --dark-warm: #aa8060;
+  --dark-brown: #1a1208;
+  --purple: #7171ab;
+  --green: #22c55e;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--white);
+  color: var(--black);
+  width: 1432px;
+  margin: 0 auto;
+  overflow-x: hidden;
+}
+
+/* ─────────────────────────────
+   HEADER
+───────────────────────────── */
+.header {
+  background: rgba(247,247,248,0.95);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 108px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid var(--border);
+}
+.header-logo img { height: 36px; object-fit: contain; }
+.header-nav { display: flex; align-items: center; gap: 32px; }
+.header-nav a { font-size: 14px; font-weight: 500; color: var(--black); text-decoration: none; opacity: 0.7; transition: opacity 0.15s; }
+.header-nav a:hover { opacity: 1; }
+.header-nav a.active { opacity: 1; color: var(--orange); }
+.header-cta { display: flex; gap: 12px; align-items: center; }
+.btn-nav-outline {
+  font-size: 14px; font-weight: 500; color: var(--black);
+  padding: 9px 20px; border-radius: 6px; border: 1px solid var(--border);
+  text-decoration: none; background: transparent;
+  transition: border-color 0.15s;
+}
+.btn-nav-outline:hover { border-color: #aaa; }
+.btn-nav-primary {
+  font-size: 14px; font-weight: 600; color: var(--white);
+  padding: 9px 20px; border-radius: 6px; border: none;
+  text-decoration: none; background: var(--black);
+  transition: background 0.15s;
+}
+.btn-nav-primary:hover { background: #333; }
+
+/* ─────────────────────────────
+   HERO
+───────────────────────────── */
+.hero {
+  background: var(--white);
+  padding: 96px 108px 80px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  min-height: 620px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle grid background */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,77,0,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,77,0,0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+}
+
+.hero-left { position: relative; z-index: 1; }
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--orange);
+  background: rgba(255,77,0,0.08);
+  padding: 6px 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,77,0,0.15);
+  margin-bottom: 28px;
+}
+
+.hero-eyebrow-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--orange);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+.hero-title {
+  font-size: 62px;
+  font-weight: 500;
+  line-height: 1.0;
+  letter-spacing: -3px;
+  color: var(--black);
+  margin-bottom: 24px;
+}
+
+.hero-sub {
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--muted);
+  margin-bottom: 40px;
+  max-width: 480px;
+}
+
+.hero-actions { display: flex; gap: 16px; align-items: center; margin-bottom: 48px; }
+
+.btn-primary {
+  background: var(--black);
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 600;
+  padding: 16px 32px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: background 0.15s, transform 0.1s;
+}
+.btn-primary:hover { background: #222; transform: translateY(-1px); }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--black);
+  font-size: 16px;
+  font-weight: 500;
+  padding: 16px 28px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: border-color 0.15s;
+}
+.btn-secondary:hover { border-color: #aaa; }
+
+.hero-proof {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+
+.proof-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.proof-check {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: rgba(34,197,94,0.1);
+  border: 1px solid rgba(34,197,94,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Hero right — live earning demo */
+.hero-right { position: relative; z-index: 1; }
+
+.earning-demo {
+  background: var(--black);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #1e1e1e;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.18);
+}
+
+.demo-chrome {
+  background: #111;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid #1e1e1e;
+}
+
+.demo-dots { display: flex; gap: 6px; }
+.demo-dot { width: 11px; height: 11px; border-radius: 50%; }
+.dot-r { background: #ff5f57; }
+.dot-y { background: #ffbd2e; }
+.dot-g { background: #28ca42; }
+
+.demo-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #444;
+  flex: 1;
+  text-align: center;
+}
+
+.demo-body { padding: 24px; }
+
+/* Stats row */
+.demo-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.demo-stat {
+  background: #111;
+  border: 1px solid #1e1e1e;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.demo-stat-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #444;
+  margin-bottom: 8px;
+}
+
+.demo-stat-value {
+  font-size: 26px;
+  font-weight: 300;
+  letter-spacing: -0.5px;
+  color: var(--white);
+  line-height: 1;
+}
+
+.demo-stat-delta {
+  font-size: 11px;
+  color: var(--green);
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+/* Live calls feed */
+.demo-feed-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #444;
+  margin-bottom: 10px;
+}
+
+.demo-feed { display: flex; flex-direction: column; gap: 6px; }
+
+.feed-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #111;
+  border: 1px solid #1e1e1e;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+}
+
+.feed-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.feed-dot.live { background: var(--green); animation: blink 1.5s ease-in-out infinite; }
+.feed-dot.done { background: var(--orange); }
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.feed-tool { color: #ccc; flex: 1; }
+.feed-model { color: #555; font-size: 11px; }
+.feed-amount { color: var(--orange); font-weight: 500; }
+
+/* Demo bottom strip */
+.demo-strip {
+  background: rgba(34,197,94,0.05);
+  border-top: 1px solid rgba(34,197,94,0.1);
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.strip-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--green);
+}
+
+.strip-payout {
+  font-size: 11px;
+  font-family: 'JetBrains Mono', monospace;
+  color: #444;
+}
+
+/* ─────────────────────────────
+   PROOF STRIP
+───────────────────────────── */
+.proof-strip {
+  background: var(--off-white);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 20px 108px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.proof-strip-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.proof-strip-value {
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--black);
+  letter-spacing: -0.5px;
+}
+
+.proof-strip-label {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.proof-strip-divider {
+  width: 1px;
+  height: 32px;
+  background: var(--border);
+}
+
+/* ─────────────────────────────
+   THE MARKET / EXPLAINER
+───────────────────────────── */
+.market-section {
+  background: var(--white);
+  padding: 96px 108px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 96px;
+  align-items: start;
+}
+
+.section-eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--purple);
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-size: 48px;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -1.5px;
+  color: var(--black);
+  margin-bottom: 24px;
+}
+
+.section-body {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.section-body p { margin-bottom: 20px; }
+.section-body p:last-child { margin-bottom: 0; }
+.section-body strong { color: var(--black); font-weight: 500; }
+
+.market-right { padding-top: 8px; }
+
+.market-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.timeline-item {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.timeline-item:last-child { border-bottom: none; }
+
+.timeline-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--orange);
+  width: 24px;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.timeline-content { flex: 1; }
+
+.timeline-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--black);
+  margin-bottom: 6px;
+  letter-spacing: -0.3px;
+}
+
+.timeline-desc {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ─────────────────────────────
+   HOW IT WORKS
+───────────────────────────── */
+.how-section {
+  background: var(--black);
+  padding: 96px 108px;
+}
+
+.how-header {
+  text-align: center;
+  margin-bottom: 72px;
+}
+
+.how-eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--purple);
+  margin-bottom: 16px;
+}
+
+.how-title {
+  font-size: 56px;
+  font-weight: 300;
+  line-height: 1.0;
+  letter-spacing: -2px;
+  color: var(--white);
+}
+
+.how-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+}
+
+.how-step {
+  background: #111;
+  padding: 40px 32px;
+  position: relative;
+}
+
+.how-step:first-child { border-radius: 8px 0 0 8px; }
+.how-step:last-child { border-radius: 0 8px 8px 0; }
+
+.how-step-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--orange);
+  letter-spacing: 0.1em;
+  margin-bottom: 20px;
+}
+
+.how-step-icon {
+  width: 40px;
+  height: 40px;
+  background: rgba(255,77,0,0.1);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.how-step-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 12px;
+  letter-spacing: -0.3px;
+}
+
+.how-step-desc {
+  font-size: 15px;
+  font-weight: 400;
+  color: #666;
+  line-height: 1.6;
+}
+
+.how-arrow {
+  position: absolute;
+  right: -13px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 26px;
+  height: 26px;
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+/* ─────────────────────────────
+   BILLING MODES
+───────────────────────────── */
+.billing-section {
+  background: var(--white);
+  padding: 96px 108px;
+}
+
+.billing-header {
+  margin-bottom: 56px;
+}
+
+.billing-title {
+  font-size: 56px;
+  font-weight: 300;
+  letter-spacing: -2px;
+  color: var(--black);
+  margin-bottom: 12px;
+}
+
+.billing-sub {
+  font-size: 18px;
+  color: var(--muted);
+  max-width: 560px;
+  line-height: 1.55;
+}
+
+.billing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.billing-card {
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 32px;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.billing-card:hover { border-color: #bbb; transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,0.08); }
+
+.billing-card.featured {
+  border-color: var(--orange);
+  background: #fff8f5;
+}
+
+.billing-card.featured::before {
+  content: 'Most popular';
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--orange);
+  background: rgba(255,77,0,0.1);
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.billing-icon {
+  font-size: 28px;
+  margin-bottom: 16px;
+}
+
+.billing-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--black);
+  margin-bottom: 8px;
+  letter-spacing: -0.3px;
+}
+
+.billing-desc {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.billing-example {
+  background: #f5f5f5;
+  border-radius: 8px;
+  padding: 14px 16px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: #666;
+  line-height: 1.8;
+}
+
+.billing-example .key { color: var(--orange); }
+.billing-example .val { color: #333; }
+
+/* Fourth card — full width */
+.billing-card.wide {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 48px;
+  align-items: center;
+}
+
+/* ─────────────────────────────
+   WHO IT'S FOR
+───────────────────────────── */
+.profiles-section {
+  background: var(--grey);
+  padding: 96px 108px;
+}
+
+.profiles-header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.profiles-title {
+  font-size: 56px;
+  font-weight: 300;
+  letter-spacing: -2px;
+  color: var(--black);
+  margin-bottom: 12px;
+}
+
+.profiles-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.profile-card {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 32px;
+  border: 1px solid var(--border);
+}
+
+.profile-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 16px;
+}
+
+.profile-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--black);
+  margin-bottom: 8px;
+  letter-spacing: -0.3px;
+}
+
+.profile-hook {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--black);
+  margin-bottom: 12px;
+  line-height: 1.4;
+  font-style: italic;
+}
+
+.profile-desc {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.65;
+  margin-bottom: 20px;
+}
+
+.profile-proof {
+  font-size: 13px;
+  color: var(--orange);
+  font-weight: 500;
+}
+
+/* ─────────────────────────────
+   MODELS / COMPATIBILITY
+───────────────────────────── */
+.compat-section {
+  background: var(--white);
+  padding: 96px 108px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 96px;
+  align-items: center;
+}
+
+.compat-left {}
+
+.compat-groups { display: flex; flex-direction: column; gap: 32px; margin-top: 40px; }
+
+.compat-group-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.compat-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.compat-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--grey);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--black);
+}
+
+.compat-pill-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  flex-shrink: 0;
+}
+
+.compat-right {
+  background: var(--black);
+  border-radius: 16px;
+  padding: 40px;
+  border: 1px solid #1e1e1e;
+}
+
+.compat-right-title {
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--white);
+  margin-bottom: 8px;
+  letter-spacing: -0.5px;
+}
+
+.compat-right-sub {
+  font-size: 15px;
+  color: #555;
+  margin-bottom: 32px;
+  line-height: 1.5;
+}
+
+.compat-code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: #ccc;
+  line-height: 1.8;
+}
+
+.ck { color: #c792ea; }
+.cs { color: #c3e88d; }
+.cf { color: #82aaff; }
+.cp { color: #f78c6c; }
+.co { color: #444; }
+.cw { color: #fff; }
+
+/* ─────────────────────────────
+   THE MAGIC MOMENT
+───────────────────────────── */
+.magic-section {
+  background: var(--black);
+  padding: 96px 108px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.magic-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(255,77,0,0.1) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.magic-eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--purple);
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.magic-title {
+  font-size: 56px;
+  font-weight: 300;
+  line-height: 1.0;
+  letter-spacing: -2px;
+  color: var(--white);
+  max-width: 800px;
+  margin: 0 auto 24px;
+  position: relative;
+}
+
+.magic-title .orange { color: var(--orange); }
+
+.magic-sub {
+  font-size: 20px;
+  font-weight: 300;
+  color: #666;
+  max-width: 640px;
+  margin: 0 auto 64px;
+  line-height: 1.6;
+  position: relative;
+}
+
+/* Notification demo */
+.notif-demo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 480px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.notif {
+  background: #111;
+  border: 1px solid #1e1e1e;
+  border-radius: 14px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  animation: slideIn 0.5s ease both;
+}
+
+.notif:nth-child(1) { animation-delay: 0.1s; }
+.notif:nth-child(2) { animation-delay: 0.3s; }
+.notif:nth-child(3) { animation-delay: 0.5s; }
+.notif:nth-child(4) { animation-delay: 0.7s; }
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.notif-icon {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  background: rgba(255,77,0,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 16px;
+}
+
+.notif-content { flex: 1; }
+
+.notif-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 2px;
+}
+
+.notif-desc {
+  font-size: 12px;
+  color: #555;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.notif-amount {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--orange);
+  font-family: 'JetBrains Mono', monospace;
+  flex-shrink: 0;
+}
+
+/* ─────────────────────────────
+   PRICING
+───────────────────────────── */
+.pricing-section {
+  background: var(--white);
+  padding: 96px 108px;
+}
+
+.pricing-header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.pricing-title {
+  font-size: 56px;
+  font-weight: 300;
+  letter-spacing: -2px;
+  color: var(--black);
+  margin-bottom: 12px;
+}
+
+.pricing-sub {
+  font-size: 18px;
+  color: var(--muted);
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.pricing-card {
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 40px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pricing-card.featured {
+  border-color: var(--orange);
+  position: relative;
+}
+
+.pricing-card.featured::before {
+  content: 'Founding 100 rate';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--white);
+  background: var(--orange);
+  padding: 4px 14px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.pricing-tier {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.pricing-amount {
+  font-size: 48px;
+  font-weight: 300;
+  letter-spacing: -2px;
+  color: var(--black);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.pricing-amount span {
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+
+.pricing-desc {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin-bottom: 24px;
+  flex: 1;
+}
+
+.pricing-features {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.pricing-feature {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--black);
+}
+
+.feat-check {
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: rgba(34,197,94,0.1);
+  border: 1px solid rgba(34,197,94,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pricing-cta {
+  display: block;
+  text-align: center;
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.15s;
+}
+
+.pricing-cta.dark { background: var(--black); color: var(--white); }
+.pricing-cta.dark:hover { background: #222; }
+.pricing-cta.outline { border: 1.5px solid var(--border); color: var(--black); }
+.pricing-cta.outline:hover { border-color: #aaa; }
+
+/* ─────────────────────────────
+   FAQ
+───────────────────────────── */
+.faq-section {
+  background: var(--grey);
+  padding: 96px 108px;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 96px;
+  align-items: start;
+}
+
+.faq-left-title {
+  font-size: 48px;
+  font-weight: 300;
+  letter-spacing: -1.5px;
+  color: var(--black);
+  line-height: 1.1;
+}
+
+.faq-left-title .orange { color: var(--orange); }
+
+.faq-list { display: flex; flex-direction: column; gap: 2px; }
+
+.faq-item {
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--white);
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.faq-q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 24px;
+  gap: 20px;
+}
+
+.faq-q-text {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--black);
+  letter-spacing: -0.3px;
+  flex: 1;
+}
+
+.faq-toggle {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 16px;
+  color: var(--muted);
+  transition: all 0.2s;
+}
+
+.faq-item.open .faq-toggle {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: var(--white);
+  transform: rotate(45deg);
+}
+
+.faq-a {
+  display: none;
+  padding: 0 24px 22px;
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.faq-item.open .faq-a { display: block; }
+.faq-a strong { color: var(--orange); font-weight: 600; }
+
+/* ─────────────────────────────
+   FINAL CTA
+───────────────────────────── */
+.final-cta {
+  background: var(--black);
+  padding: 96px 108px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.final-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 50%, rgba(255,77,0,0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 50%, rgba(100,100,255,0.04) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.final-eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--purple);
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.final-title {
+  font-size: 72px;
+  font-weight: 300;
+  line-height: 1.0;
+  letter-spacing: -3px;
+  color: var(--white);
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.final-title .orange { color: var(--orange); }
+
+.final-sub {
+  font-size: 20px;
+  font-weight: 300;
+  color: #666;
+  max-width: 560px;
+  margin: 0 auto 48px;
+  line-height: 1.6;
+  position: relative;
+}
+
+.final-actions {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.btn-orange {
+  background: var(--orange);
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 600;
+  padding: 16px 36px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.15s;
+}
+.btn-orange:hover { background: #e04400; transform: translateY(-1px); }
+
+.btn-outline-white {
+  background: transparent;
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 500;
+  padding: 16px 28px;
+  border-radius: 8px;
+  border: 1.5px solid #333;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: border-color 0.15s;
+}
+.btn-outline-white:hover { border-color: #666; }
+
+.final-contact {
+  font-size: 14px;
+  color: #444;
+  position: relative;
+}
+
+.final-contact a { color: var(--orange); text-decoration: none; }
+
+/* ─────────────────────────────
+   FOOTER
+───────────────────────────── */
+.footer {
+  background: var(--off-white);
+  border-top: 1px solid var(--border);
+  padding: 40px 108px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer-links { display: flex; gap: 28px; }
+.footer-link {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+}
+.footer-link:hover { color: var(--black); }
+
+.footer-copy { font-size: 13px; color: #bbb; }
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<header class="header">
+  <div class="header-logo">
+    <img src="https://www.figma.com/api/mcp/asset/aaf72c94-5a9b-40b7-af88-aa52654044b5" alt="SolvaPay">
+  </div>
+  <nav class="header-nav">
+    <a href="#">Features</a>
+    <a href="#" class="active">MCP Pay</a>
+    <a href="#">Platform</a>
+    <a href="#">Pricing</a>
+    <a href="#">Docs</a>
+  </nav>
+  <div class="header-cta">
+    <a href="#" class="btn-nav-outline">Log in</a>
+    <a href="#" class="btn-nav-primary">Start earning →</a>
+  </div>
+</header>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-dot"></div>
+      MCP Pay
+    </div>
+    <h1 class="hero-title">Earn from what you've already built.</h1>
+    <p class="hero-sub">You already did the hard part. MCP Pay is the part where you start getting paid for it — every agent call, automatically, to your bank account.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-primary">Start earning for free →</a>
+      <a href="#" class="btn-secondary">View the docs</a>
+    </div>
+    <div class="hero-proof">
+      <div class="proof-item">
+        <div class="proof-check">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5 4-4" stroke="#22c55e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        Free to start
+      </div>
+      <div class="proof-item">
+        <div class="proof-check">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5 4-4" stroke="#22c55e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        Live in a day
+      </div>
+      <div class="proof-item">
+        <div class="proof-check">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5 4-4" stroke="#22c55e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        Every AI model
+      </div>
+      <div class="proof-item">
+        <div class="proof-check">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5 4-4" stroke="#22c55e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        Weekly payouts
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="earning-demo">
+      <div class="demo-chrome">
+        <div class="demo-dots">
+          <div class="demo-dot dot-r"></div>
+          <div class="demo-dot dot-y"></div>
+          <div class="demo-dot dot-g"></div>
+        </div>
+        <div class="demo-title">app.solvapay.com/dashboard</div>
+      </div>
+      <div class="demo-body">
+        <div class="demo-stats">
+          <div class="demo-stat">
+            <div class="demo-stat-label">This month</div>
+            <div class="demo-stat-value">$4,209</div>
+            <div class="demo-stat-delta">↑ +14%</div>
+          </div>
+          <div class="demo-stat">
+            <div class="demo-stat-label">Total calls</div>
+            <div class="demo-stat-value">84,291</div>
+            <div class="demo-stat-delta">↑ live</div>
+          </div>
+          <div class="demo-stat">
+            <div class="demo-stat-label">Active agents</div>
+            <div class="demo-stat-value">1,847</div>
+            <div class="demo-stat-delta">↑ +9%</div>
+          </div>
+        </div>
+
+        <div class="demo-feed-label">Live transactions</div>
+        <div class="demo-feed">
+          <div class="feed-item">
+            <div class="feed-dot live"></div>
+            <div class="feed-tool">image-gen</div>
+            <div class="feed-model">Claude</div>
+            <div class="feed-amount">$0.17</div>
+          </div>
+          <div class="feed-item">
+            <div class="feed-dot done"></div>
+            <div class="feed-tool">web-search</div>
+            <div class="feed-model">GPT-4o</div>
+            <div class="feed-amount">$0.03</div>
+          </div>
+          <div class="feed-item">
+            <div class="feed-dot done"></div>
+            <div class="feed-tool">data-analyst</div>
+            <div class="feed-model">Gemini</div>
+            <div class="feed-amount">$0.05</div>
+          </div>
+          <div class="feed-item">
+            <div class="feed-dot live"></div>
+            <div class="feed-tool">image-gen</div>
+            <div class="feed-model">Claude</div>
+            <div class="feed-amount">$0.17</div>
+          </div>
+        </div>
+      </div>
+      <div class="demo-strip">
+        <div class="strip-status">
+          <div class="feed-dot live" style="width:7px;height:7px;"></div>
+          billing active
+        </div>
+        <div class="strip-payout">Next payout: Friday · $1,248.30</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROOF STRIP ══ -->
+<div class="proof-strip">
+  <div class="proof-strip-item">
+    <div class="proof-strip-value">$0</div>
+    <div class="proof-strip-label">To get started</div>
+  </div>
+  <div class="proof-strip-divider"></div>
+  <div class="proof-strip-item">
+    <div class="proof-strip-value">1%</div>
+    <div class="proof-strip-label">Founding builder rate</div>
+  </div>
+  <div class="proof-strip-divider"></div>
+  <div class="proof-strip-item">
+    <div class="proof-strip-value">3</div>
+    <div class="proof-strip-label">Billing modes</div>
+  </div>
+  <div class="proof-strip-divider"></div>
+  <div class="proof-strip-item">
+    <div class="proof-strip-value">∞</div>
+    <div class="proof-strip-label">AI models supported</div>
+  </div>
+  <div class="proof-strip-divider"></div>
+  <div class="proof-strip-item">
+    <div class="proof-strip-value">&lt; 1 day</div>
+    <div class="proof-strip-label">From zero to first payment</div>
+  </div>
+  <div class="proof-strip-divider"></div>
+  <div class="proof-strip-item">
+    <div class="proof-strip-value">Weekly</div>
+    <div class="proof-strip-label">Bank payouts via Stripe</div>
+  </div>
+</div>
+
+<!-- ══ H2 FOR SEO ══ -->
+<div style="padding: 48px 108px 0; background: var(--white);">
+  <h2 style="font-size:14px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--purple); text-align:center;">MCP monetization for builders, SaaS products, and enterprise platforms</h2>
+</div>
+
+<!-- ══ THE MARKET ══ -->
+<section class="market-section">
+  <div class="market-left">
+    <div class="section-eyebrow">What's actually happening</div>
+    <h2 class="section-title">You opened the stall. We put the till in it.</h2>
+    <div class="section-body">
+      <p>Think about a market. A real one — stalls, people, exchange. The whole thing works because when someone takes something of value, they leave something of value in return.</p>
+      <p>AI agents are the new buyers in the largest market that has ever existed. They run 24 hours a day, across every timezone, calling tools like yours to get things done. Searching. Generating. Analysing. Deciding.</p>
+      <p>Until now, they could walk up to your stall, take what they needed, and walk away. <strong>No transaction. No exchange. No way to sustain the thing you built.</strong></p>
+      <p>MCP Pay is the till. The moment an agent calls your tool — inside Claude, inside ChatGPT, inside whatever comes online next year — the exchange is complete. The value you created comes back to you.</p>
+    </div>
+  </div>
+  <div class="market-right">
+    <div class="market-timeline">
+      <div class="timeline-item">
+        <div class="timeline-num">01</div>
+        <div class="timeline-content">
+          <div class="timeline-title">You build an MCP tool</div>
+          <div class="timeline-desc">Using Cursor, Lovable, Claude Code, Bolt — whatever workbench you work in. You publish it. It's live.</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-num">02</div>
+        <div class="timeline-content">
+          <div class="timeline-title">Agents start finding it</div>
+          <div class="timeline-desc">Every AI model — Claude, GPT, Gemini, open source — can now discover and call what you built. The market already exists.</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-num">03</div>
+        <div class="timeline-content">
+          <div class="timeline-title">You connect MCP Pay</div>
+          <div class="timeline-desc">Three lines of code. Set your price. Choose your billing model. That's it. The till is in.</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-num">04</div>
+        <div class="timeline-content">
+          <div class="timeline-title">Every call earns. Automatically.</div>
+          <div class="timeline-desc">No invoice. No checkout. No human to convince. The agent needs what you built — the transaction completes. You go build the next thing.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ HOW IT WORKS ══ -->
+<section class="how-section">
+  <div class="how-header">
+    <div class="how-eyebrow">How it works</div>
+    <h2 class="how-title">From first line to first payment.</h2>
+  </div>
+  <div class="how-steps">
+    <div class="how-step">
+      <div class="how-step-num">STEP 01</div>
+      <div class="how-step-icon">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 10h14M10 3l7 7-7 7" stroke="#ff4d00" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="how-step-title">Build your tool</div>
+      <div class="how-step-desc">Create your MCP server using any workbench — Cursor, Claude Code, Lovable, Bolt. Works with any existing MCP implementation.</div>
+      <div class="how-arrow">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="#555" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+    <div class="how-step">
+      <div class="how-step-num">STEP 02</div>
+      <div class="how-step-icon">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 4h12v12H4V4z" stroke="#ff4d00" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 8h4M8 12h4" stroke="#ff4d00" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </div>
+      <div class="how-step-title">Connect MCP Pay</div>
+      <div class="how-step-desc">Add three lines of code. Connect your bank via Stripe. Set your price. The whole thing takes less than a day for most builders.</div>
+      <div class="how-arrow">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="#555" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+    <div class="how-step">
+      <div class="how-step-num">STEP 03</div>
+      <div class="how-step-icon">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="#ff4d00" stroke-width="1.5"/><path d="M10 7v3l2 2" stroke="#ff4d00" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </div>
+      <div class="how-step-title">Agents call. You earn.</div>
+      <div class="how-step-desc">Every time an agent reaches for your tool — inside Claude, ChatGPT, WhatsApp, anywhere — SolvaPay completes the transaction. Inline. Automatically.</div>
+      <div class="how-arrow">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="#555" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+    <div class="how-step">
+      <div class="how-step-num">STEP 04</div>
+      <div class="how-step-icon">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10l4 4 8-8" stroke="#ff4d00" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="how-step-title">Get paid. Build next.</div>
+      <div class="how-step-desc">Weekly payouts directly to your bank via Stripe. No invoicing, no chasing, no billing infrastructure to maintain. Go build the next thing.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BILLING MODES ══ -->
+<section class="billing-section">
+  <div class="billing-header">
+    <div class="section-eyebrow">Billing modes</div>
+    <h2 class="billing-title">Charge how the value flows.</h2>
+    <p class="billing-sub">Set it once. Switch it any time without changing your integration. Every billing mode works across every AI model.</p>
+  </div>
+  <div class="billing-grid">
+    <div class="billing-card featured">
+      <div class="billing-icon">⚡</div>
+      <div class="billing-name">Per-use billing</div>
+      <div class="billing-desc">A fixed rate for every call to your tool. Best for high-volume, predictable workloads. The most common starting point.</div>
+      <div class="billing-example">
+        <span class="key">billing:</span> <span class="val">per_call</span><br>
+        <span class="key">rate:</span> <span class="val">$0.050 / call</span><br>
+        <span class="key">free_tier:</span> <span class="val">100 calls / mo</span>
+      </div>
+    </div>
+    <div class="billing-card">
+      <div class="billing-icon">🎯</div>
+      <div class="billing-name">Outcome-based</div>
+      <div class="billing-desc">Only charge when your tool delivers a result. Set a success condition — the charge fires when it's earned, not when it's attempted.</div>
+      <div class="billing-example">
+        <span class="key">billing:</span> <span class="val">on_success</span><br>
+        <span class="key">rate:</span> <span class="val">$2.50 / outcome</span><br>
+        <span class="key">trigger:</span> <span class="val">result.status === "ok"</span>
+      </div>
+    </div>
+    <div class="billing-card">
+      <div class="billing-icon">🔄</div>
+      <div class="billing-name">Recurring</div>
+      <div class="billing-desc">Monthly or annual subscription access. Renewals, retries, and dunning handled automatically. No Stripe dashboard required.</div>
+      <div class="billing-example">
+        <span class="key">billing:</span> <span class="val">recurring</span><br>
+        <span class="key">interval:</span> <span class="val">monthly</span><br>
+        <span class="key">amount:</span> <span class="val">$49.00 / mo</span>
+      </div>
+    </div>
+    <div class="billing-card wide">
+      <div>
+        <div class="billing-icon">⚖️</div>
+        <div class="billing-name">Hybrid</div>
+        <div class="billing-desc">Base subscription plus usage overage. Capture both predictable recurring revenue and variable usage. Best for tools with mixed usage patterns.</div>
+      </div>
+      <div class="billing-example" style="font-size:13px; line-height:1.9;">
+        <span class="key">billing:</span> <span class="val">hybrid</span> &nbsp;&nbsp;
+        <span class="key">base:</span> <span class="val">$19 / mo</span> &nbsp;&nbsp;
+        <span class="key">includes:</span> <span class="val">1,000 calls</span> &nbsp;&nbsp;
+        <span class="key">overage:</span> <span class="val">$0.01 / call after</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WHO IT'S FOR ══ -->
+<section class="profiles-section">
+  <div class="profiles-header">
+    <div class="section-eyebrow">Who it's for</div>
+    <h2 class="profiles-title">Built for every kind of builder.</h2>
+  </div>
+  <div class="profiles-grid">
+    <div class="profile-card">
+      <div class="profile-tag">Vibe Coders</div>
+      <div class="profile-name">You shipped something. Now make it real.</div>
+      <div class="profile-hook">"Am I actually building real things?"</div>
+      <div class="profile-desc">You built your first MCP tool using Cursor or Lovable last weekend. It works. People are using it. MCP Pay is the moment it stops being a side project and becomes something that earns.</div>
+      <div class="profile-proof">The first payment is the proof you belong in this economy.</div>
+    </div>
+    <div class="profile-card">
+      <div class="profile-tag">MCP Builders</div>
+      <div class="profile-name">You were early. Now get paid for being right.</div>
+      <div class="profile-hook">"I built for the agentic economy before it arrived."</div>
+      <div class="profile-desc">You understood MCP before most people had heard of it. You built something genuinely useful. MCP Pay is the infrastructure that means your early bet pays off — in actual revenue.</div>
+      <div class="profile-proof">The first payment is the proof your judgment was right.</div>
+    </div>
+    <div class="profile-card">
+      <div class="profile-tag">Developers</div>
+      <div class="profile-name">Stop spending your craft on billing.</div>
+      <div class="profile-hook">"I'm too skilled to be building payment infrastructure."</div>
+      <div class="profile-desc">You have an existing API or product. You know how to build billing — you just shouldn't have to. MCP Pay drops into your existing stack. Three lines of code. Done. Go build.</div>
+      <div class="profile-proof">The first integration is the proof someone finally solved the thing you shouldn't have to solve.</div>
+    </div>
+    <div class="profile-card">
+      <div class="profile-tag">SaaS & Enterprise</div>
+      <div class="profile-name">Your product already has users. Now it has agents.</div>
+      <div class="profile-hook">"We need to reach the agent economy without a rebuild."</div>
+      <div class="profile-desc">You've built a real product with real customers. MCP Pay adds the agent-facing billing layer on top of what you've already built. No rebuild. New revenue channel. Compliance built in.</div>
+      <div class="profile-proof">The first agent transaction is the proof your product is ready for what's next.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ COMPATIBILITY ══ -->
+<section class="compat-section">
+  <div class="compat-left">
+    <div class="section-eyebrow">Every model. Every platform.</div>
+    <h2 class="section-title">Build once. Earn from everything that comes online.</h2>
+    <div class="section-body">
+      <p>MCP Pay is model-agnostic and platform-agnostic. The rail doesn't care what intelligence layer is running on top of it.</p>
+      <p>Every new AI model that ships is another potential buyer of your tool. You don't need to integrate again. You don't need a separate deal. They come online and your tool is already there.</p>
+    </div>
+    <div class="compat-groups">
+      <div>
+        <div class="compat-group-label">AI Models — the brains</div>
+        <div class="compat-items">
+          <div class="compat-pill"><div class="compat-pill-dot"></div>Claude</div>
+          <div class="compat-pill"><div class="compat-pill-dot"></div>GPT-4o</div>
+          <div class="compat-pill"><div class="compat-pill-dot"></div>Gemini</div>
+          <div class="compat-pill"><div class="compat-pill-dot"></div>Mistral</div>
+          <div class="compat-pill"><div class="compat-pill-dot"></div>Open source</div>
+          <div class="compat-pill" style="border-style:dashed; color:var(--muted);">+ everything next</div>
+        </div>
+      </div>
+      <div>
+        <div class="compat-group-label">Build environments — the workbenches</div>
+        <div class="compat-items">
+          <div class="compat-pill"><div class="compat-pill-dot"></div>Cursor</div>
+          <div class="compat-pill"><div class="compat-pill-dot"></div>Claude Code</div>
+          <div class="compat-pill"><div class="compat-pill-dot"></div>Lovable</div>
+          <div class="compat-pill"><div class="compat-pill-dot"></div>Bolt</div>
+          <div class="compat-pill"><div class="compat-pill-dot"></div>Express</div>
+          <div class="compat-pill"><div class="compat-pill-dot"></div>Next.js</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="compat-right">
+    <div class="compat-right-title">Three lines. You're live.</div>
+    <div class="compat-right-sub">Works with your existing MCP server. No restructuring required.</div>
+    <div class="compat-code">
+<span class="co">// 1. Install</span>
+<span class="ck">npm</span> install @solvapay/mcp
+
+<span class="co">// 2. Wrap your server</span>
+<span class="ck">import</span> { withSolvaPay } <span class="ck">from</span> <span class="cs">'@solvapay/mcp'</span>;
+
+<span class="ck">const</span> <span class="cw">paid</span> = <span class="cf">withSolvaPay</span>(<span class="cw">server</span>, {
+  <span class="cp">rate</span>: <span class="cs">'$0.05'</span>,
+  <span class="cp">billing</span>: <span class="cs">'per_call'</span>,
+});
+
+<span class="co">// 3. That's it. You're earning.</span>
+<span class="cf">paid</span>.<span class="cf">tool</span>(<span class="cs">'your_tool'</span>, handler);
+    </div>
+  </div>
+</section>
+
+<!-- ══ THE MAGIC MOMENT ══ -->
+<section class="magic-section">
+  <div class="magic-eyebrow">The moment</div>
+  <h2 class="magic-title">Your creativity just <span class="orange">became an economy.</span></h2>
+  <p class="magic-sub">The first time an agent pays for what you built — inside Claude, inside WhatsApp, inside wherever they are — something shifts. You're not giving your work away anymore.</p>
+
+  <div class="notif-demo">
+    <div class="notif">
+      <div class="notif-icon">⚡</div>
+      <div class="notif-content">
+        <div class="notif-title">image-gen called</div>
+        <div class="notif-desc">claude-3-5-sonnet · via MCP Pay</div>
+      </div>
+      <div class="notif-amount">+$0.17</div>
+    </div>
+    <div class="notif">
+      <div class="notif-icon">⚡</div>
+      <div class="notif-content">
+        <div class="notif-title">image-gen called</div>
+        <div class="notif-desc">gpt-4o · via MCP Pay</div>
+      </div>
+      <div class="notif-amount">+$0.17</div>
+    </div>
+    <div class="notif">
+      <div class="notif-icon">💸</div>
+      <div class="notif-content">
+        <div class="notif-title">web-search called</div>
+        <div class="notif-desc">gemini-2.0-flash · via MCP Pay</div>
+      </div>
+      <div class="notif-amount">+$0.03</div>
+    </div>
+    <div class="notif">
+      <div class="notif-icon">🏦</div>
+      <div class="notif-content">
+        <div class="notif-title">Payout sent</div>
+        <div class="notif-desc">Weekly · Stripe Connect · your bank</div>
+      </div>
+      <div class="notif-amount" style="color:var(--green);">$1,248.30</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PRICING ══ -->
+<section class="pricing-section">
+  <div class="pricing-header">
+    <div class="section-eyebrow">Pricing</div>
+    <h2 class="pricing-title">Transparent. Always.</h2>
+    <p class="pricing-sub">You pay nothing until an agent pays you. Then 1% + Stripe fees. That's it.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <div class="pricing-tier">Builder</div>
+      <div class="pricing-amount">Free <span>to start</span></div>
+      <div class="pricing-desc">No setup fee. No minimum volume. No credit card to connect. You pay only when an agent pays you.</div>
+      <div class="pricing-features">
+        <div class="pricing-feature"><div class="feat-check"><svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M1.5 4l2 2 3-3" stroke="#22c55e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>MCP Pay integration</div>
+        <div class="pricing-feature"><div class="feat-check"><svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M1.5 4l2 2 3-3" stroke="#22c55e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>All billing modes</div>
+        <div class="pricing-feature"><div class="feat-check"><svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M1.5 4l2 2 3-3" stroke="#22c55e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Weekly payouts</div>
+        <div class="pricing-feature"><div class="feat-check"><svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M1.5 4l2 2 3-3" stroke="#22c55e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Full dashboard</div>
+      </div>
+      <a href="#" class="pricing-cta outline">Get started free</a>
+    </div>
+    <div class="pricing-card featured">
+      <div class="pricing-tier">Founding 100</div>
+      <div class="pricing-amount">1% <span>+ Stripe fees</span></div>
+      <div class="pricing-desc">Lock in founding builder rate permanently. Available to the first 100 builders who integrate. Closes when full.</div>
+      <div class="pricing-features">
+        <div class="pricing-feature"><div class="feat-check"><svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M1.5 4l2 2 3-3" stroke="#22c55e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Everything in Builder</div>
+        <div class="pricing-feature"><div class="feat-check"><svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M1.5 4l2 2 3-3" stroke="#22c55e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Rate locked permanently</div>
+        <div class="pricing-feature"><div class="feat-check"><svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M1.5 4l2 2 3-3" stroke="#22c55e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Priority support</div>
+        <div class="pricing-feature"><div class="feat-check"><svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M1.5 4l2 2 3-3" stroke="#22c55e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Founding builder badge</div>
+      </div>
+      <a href="#" class="pricing-cta dark">Join founding 100 →</a>
+    </div>
+    <div class="pricing-card">
+      <div class="pricing-tier">Enterprise</div>
+      <div class="pricing-amount" style="font-size:36px;">Custom</div>
+      <div class="pricing-desc">Volume pricing, custom billing configurations, dedicated support, SLA guarantees, and compliance documentation.</div>
+      <div class="pricing-features">
+        <div class="pricing-feature"><div class="feat-check"><svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M1.5 4l2 2 3-3" stroke="#22c55e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Everything in Founding</div>
+        <div class="pricing-feature"><div class="feat-check"><svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M1.5 4l2 2 3-3" stroke="#22c55e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Volume discounts</div>
+        <div class="pricing-feature"><div class="feat-check"><svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M1.5 4l2 2 3-3" stroke="#22c55e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Dedicated support</div>
+        <div class="pricing-feature"><div class="feat-check"><svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M1.5 4l2 2 3-3" stroke="#22c55e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>SLA + compliance docs</div>
+      </div>
+      <a href="mailto:contact@solvapay.com" class="pricing-cta outline">Contact us</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FAQ ══ -->
+<section class="faq-section">
+  <div class="faq-left">
+    <h2 class="faq-left-title">Frequently <span class="orange">/asked</span> questions</h2>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item open" onclick="toggleFaq(this)">
+      <div class="faq-q">
+        <div class="faq-q-text">Is it really free to start?</div>
+        <div class="faq-toggle">+</div>
+      </div>
+      <div class="faq-a">Yes. No setup fee, no minimum volume, no credit card required to connect. <strong>You pay 1% + Stripe fees only when an agent pays you.</strong> If nothing transacts, you pay nothing.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">
+        <div class="faq-q-text">Do I need a Stripe account?</div>
+        <div class="faq-toggle">+</div>
+      </div>
+      <div class="faq-a">Yes — payouts are handled through Stripe Connect. If you don't have one, the setup flow creates one in about two minutes. You don't need to configure anything in Stripe yourself.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">
+        <div class="faq-q-text">What AI models does it work with?</div>
+        <div class="faq-toggle">+</div>
+      </div>
+      <div class="faq-a">All of them. Claude, GPT-4, Gemini, Mistral, open source models — MCP Pay is model-agnostic. <strong>The rail doesn't care what runs on top of it.</strong> Every new model that comes online is another potential buyer of your tool.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">
+        <div class="faq-q-text">How long does integration actually take?</div>
+        <div class="faq-toggle">+</div>
+      </div>
+      <div class="faq-a">Most builders are live within a day. If you're wrapping an existing MCP server, it's closer to an hour. Three lines of code, connect your bank, done.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">
+        <div class="faq-q-text">What happens when an agent runs out of credits?</div>
+        <div class="faq-toggle">+</div>
+      </div>
+      <div class="faq-a">The agent is notified inline — inside whatever platform it's running in. The user can top up right there, without leaving the conversation. No redirect. No broken context. The flow continues.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">
+        <div class="faq-q-text">What happens if a charge fails?</div>
+        <div class="faq-toggle">+</div>
+      </div>
+      <div class="faq-a">SolvaPay handles retries automatically. If a payment fails after retries, the transaction is logged and the agent is notified. You're never left chasing a payment. Full dispute and reversal tooling is built in.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">
+        <div class="faq-q-text">Is it available in my country?</div>
+        <div class="faq-toggle">+</div>
+      </div>
+      <div class="faq-a">MCP Pay operates wherever Stripe Connect is available — currently 46+ countries. Check the Stripe Connect availability list for your region.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FINAL CTA ══ -->
+<section class="final-cta">
+  <div class="final-eyebrow">Start earning</div>
+  <h2 class="final-title">You built it.<br><span class="orange">Now earn from it.</span></h2>
+  <p class="final-sub">The hard part is done. Connect MCP Pay, set your price, and let every agent that needs what you built pay for it. Automatically.</p>
+  <div class="final-actions">
+    <a href="#" class="btn-orange">Start earning for free →</a>
+    <a href="#" class="btn-outline-white">Book an integration call</a>
+    <a href="#" class="btn-outline-white">View the docs</a>
+  </div>
+  <p class="final-contact">Or contact us directly: <a href="mailto:contact@solvapay.com">contact@solvapay.com</a></p>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer class="footer">
+  <div class="footer-links">
+    <a href="#" class="footer-link">Docs</a>
+    <a href="#" class="footer-link">SDK</a>
+    <a href="#" class="footer-link">GitHub</a>
+    <a href="#" class="footer-link">LinkedIn</a>
+    <a href="#" class="footer-link">Privacy</a>
+    <a href="#" class="footer-link">Terms</a>
+  </div>
+  <div class="footer-copy">© 2025 SolvaPay Inc. Building the payment rails for the agentic economy.</div>
+</footer>
+
+<script>
+function toggleFaq(item) {
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+</script>
+
+</body>
+</html>
